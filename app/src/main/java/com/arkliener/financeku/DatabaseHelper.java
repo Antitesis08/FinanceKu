@@ -8,9 +8,10 @@ import android.util.Log;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "financeku.db";
-    private static final int DATABASE_VERSION = 4;
+    private static final int DATABASE_VERSION = 5;
     public static final String TABLE_TRANSAKSI = "transaksi";
     public static final String TABLE_HISTORY = "history";
+    public static final String TABLE_TABUNGAN = "tabungan";
 
     public static final String COL_ID = "id";
     public static final String COL_JUDUL = "judul";
@@ -25,6 +26,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_H_PEMASUKAN = "total_pemasukan";
     public static final String COL_H_PENGELUARAN = "total_pengeluaran";
     public static final String COL_H_TANGGAL = "tanggal";
+
+    public static final String COL_T_ID = "id";
+    public static final String COL_T_NAMA = "nama_tabungan";
+    public static final String COL_T_TARGET = "target_nominal";
+    public static final String COL_T_TERKUMPUL = "nominal_terkumpul";
 
     public static final String JENIS_PEMASUKAN = "Pemasukan";
     public static final String JENIS_PENGELUARAN = "Pengeluaran";
@@ -53,6 +59,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COL_H_TANGGAL + " text);";
         db.execSQL(sqlHistory);
 
+        String sqlTabungan = "create table " + TABLE_TABUNGAN + "("
+                + COL_T_ID + " integer primary key autoincrement, "
+                + COL_T_NAMA + " text, "
+                + COL_T_TARGET + " integer, "
+                + COL_T_TERKUMPUL + " integer);";
+        db.execSQL(sqlTabungan);
+
         Log.d("FinanceKu", "onCreate: Tables created");
     }
 
@@ -60,6 +73,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_TRANSAKSI);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_HISTORY);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_TABUNGAN);
         onCreate(db);
     }
 
@@ -214,6 +228,45 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         
         // Hapus entry history-nya karena transaksinya sudah keluar
         db.delete(TABLE_HISTORY, COL_H_ID + "=?", new String[]{String.valueOf(historyId)});
+        db.close();
+    }
+
+    // --- FITUR TABUNGAN ---
+
+    public void tambahTabungan(String nama, int target) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        android.content.ContentValues values = new android.content.ContentValues();
+        values.put(COL_T_NAMA, nama);
+        values.put(COL_T_TARGET, target);
+        values.put(COL_T_TERKUMPUL, 0);
+        db.insert(TABLE_TABUNGAN, null, values);
+        db.close();
+    }
+
+    public Cursor getAllTabungan() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery("SELECT * FROM " + TABLE_TABUNGAN + " ORDER BY " + COL_T_ID + " DESC", null);
+    }
+
+    public void updateTabungan(int id, String nama, int target, int terkumpul) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        android.content.ContentValues values = new android.content.ContentValues();
+        values.put(COL_T_NAMA, nama);
+        values.put(COL_T_TARGET, target);
+        values.put(COL_T_TERKUMPUL, terkumpul);
+        db.update(TABLE_TABUNGAN, values, COL_T_ID + "=?", new String[]{String.valueOf(id)});
+        db.close();
+    }
+
+    public void tambahSaldoTabungan(int id, int nominal) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.execSQL("UPDATE " + TABLE_TABUNGAN + " SET " + COL_T_TERKUMPUL + " = " + COL_T_TERKUMPUL + " + " + nominal + " WHERE " + COL_T_ID + " = " + id);
+        db.close();
+    }
+
+    public void deleteTabungan(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete(TABLE_TABUNGAN, COL_T_ID + "=?", new String[]{String.valueOf(id)});
         db.close();
     }
 }

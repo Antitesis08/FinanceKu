@@ -91,42 +91,73 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginTop="12dp"
-        android:orientation="horizontal">
+        android:orientation="vertical">
 
-        <Button
-            android:id="@+id/btnReset"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="4dp"
-            android:text="Hapus"
-            android:textSize="12sp"
-            android:textColor="#C62828"
-            app:strokeColor="#C62828" />
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnSimpanHistory"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:backgroundTint="#1565C0"
-            android:text="Simpan"
-            android:textSize="12sp"
-            android:textColor="#FFFFFF" />
+            <Button
+                android:id="@+id/btnSimpanHistory"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="#1565C0"
+                android:text="Simpan ke History"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
+                app:cornerRadius="8dp" />
 
-        <Button
-            android:id="@+id/btnLihatHistory"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="0dp"
+            <Button
+                android:id="@+id/btnLihatHistory"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:text="Lihat History"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:textColor="#1565C0"
+                app:strokeColor="#1565C0"
+                app:cornerRadius="8dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:text="History"
-            android:textSize="12sp"
-            android:textColor="#1565C0" />
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnTabungan"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="Target Tabungan"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:textColor="#1565C0"
+                app:strokeColor="#1565C0"
+                app:cornerRadius="8dp" />
+
+            <Button
+                android:id="@+id/btnReset"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:text="Hapus Semua Data"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:textColor="#C62828" />
+        </LinearLayout>
 
     </LinearLayout>
 

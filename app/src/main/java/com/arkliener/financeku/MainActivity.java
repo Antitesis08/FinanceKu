@@ -28,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView tvTotalSaldo, tvRingkasan, tvStatusHistory;
     private ListView listView;
     private FloatingActionButton fabTambah;
-    private android.widget.Button btnReset, btnSimpanHistory, btnLihatHistory;
+    private android.widget.Button btnReset, btnSimpanHistory, btnLihatHistory, btnTabungan;
     private final List<Transaksi> daftarTransaksi = new ArrayList<>();
     private TransaksiAdapter adapter;
     public static MainActivity da;
@@ -55,6 +55,7 @@ public class MainActivity extends AppCompatActivity {
         btnReset = (android.widget.Button) findViewById(R.id.btnReset);
         btnSimpanHistory = (android.widget.Button) findViewById(R.id.btnSimpanHistory);
         btnLihatHistory = (android.widget.Button) findViewById(R.id.btnLihatHistory);
+        btnTabungan = (android.widget.Button) findViewById(R.id.btnTabungan);
 
         adapter = new TransaksiAdapter();
         listView.setAdapter(adapter);
@@ -86,6 +87,14 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(MainActivity.this, HistoryActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        btnTabungan.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, TabunganActivity.class);
                 startActivity(intent);
             }
         });
